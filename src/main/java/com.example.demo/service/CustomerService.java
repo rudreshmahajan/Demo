@@ -10,4 +10,7 @@ public interface CustomerService {
     CustomerResponse getCustomerById(Long id);
 
     CustomerResponse getCustomerByEmail(String email);
+
+
+    CustomerResponse getCustomerByName(String name);
 }

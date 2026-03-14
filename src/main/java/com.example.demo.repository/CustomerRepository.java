@@ -8,4 +8,6 @@ import org.springframework.stereotype.Repository;
 public interface CustomerRepository extends JpaRepository<CustomerEntity, Long> {
 
     CustomerEntity findByEmail(String email);
+
+    CustomerEntity findByName(String name);
 }
