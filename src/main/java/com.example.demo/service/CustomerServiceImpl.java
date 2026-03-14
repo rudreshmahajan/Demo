@@ -3,8 +3,6 @@ package com.example.demo.service;
 import com.example.demo.dto.CustomerResponse;
 import com.example.demo.entity.CustomerEntity;
 import com.example.demo.repository.CustomerRepository;
-import com.example.demo.service.CustomerService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -58,6 +56,20 @@ public class CustomerServiceImpl implements CustomerService {
         System.out.println("Service: Fetching customer by Email = " + email);
 
         CustomerEntity entity = customerRepository.findByEmail(email);
+
+        return new CustomerResponse(
+                entity.getId(),
+                entity.getName(),
+                entity.getEmail(),
+                entity.getMobile()
+        );
+    }
+
+    @Override
+    public CustomerResponse getCustomerByName(String name) {
+        System.out.println("Service: Fetching customer by Email = " + name);
+
+        CustomerEntity entity = customerRepository.findByName(name);
 
         return new CustomerResponse(
                 entity.getId(),

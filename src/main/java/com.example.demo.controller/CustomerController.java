@@ -31,4 +31,9 @@ public class CustomerController {
         System.out.println("Controller: /email called with email = " + email);
         return customerService.getCustomerByEmail(email);
     }
+    @GetMapping("/email/{email}")
+    public CustomerResponse getCustomerByName(@PathVariable String name) {
+        System.out.println("Controller: /email called with email = " + name);
+        return customerService.getCustomerByName(name);
+    }
 }
