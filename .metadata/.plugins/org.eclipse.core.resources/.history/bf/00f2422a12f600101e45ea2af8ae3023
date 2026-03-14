@@ -1,0 +1,32 @@
+//package com.music.track;
+//
+//import org.springframework.boot.SpringApplication;
+//import org.springframework.boot.autoconfigure.SpringBootApplication;
+//
+//@SpringBootApplication
+//public class TrackController {
+//
+//	public static void main(String[] args) {
+//		SpringApplication.run(MusicApplication.class, args);
+//	}
+//
+//}
+
+
+
+//Main Application Class
+package com.music.track;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.domain.EntityScan;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+
+@SpringBootApplication
+@EntityScan("com.music.track.model")
+@EnableJpaRepositories("com.music.track.repository")
+public class TrackController {
+ public static void main(String[] args) {
+     SpringApplication.run(TrackController.class, args);
+ }
+}

@@ -1,0 +1,82 @@
+package collections;
+
+import java.io.*;
+import java.util.*;
+
+// Interface that should be provided by the system
+interface IStockLevelQuery {
+    int getCurrentStockLevel(String productId);
+}
+
+// StockLevelQuery class implementing the interface
+class StockLevelQuery implements IStockLevelQuery {
+    private Map<String, Integer> stockLevel;
+    
+    public StockLevelQuery(Map<String, Integer> stockLevels) {
+        this.stockLevel = stockLevels;
+    }
+    
+    @Override
+    public int getCurrentStockLevel(String productId) {
+        return stockLevel.getOrDefault(productId, 0);
+    }
+}
+
+// InventoryChecker class
+class InventoryChecker {
+    private IStockLevelQuery stockLevelQuery; // Change to interface type
+    
+    public InventoryChecker(IStockLevelQuery stockLevelQuery) { // Change parameter type
+        this.stockLevelQuery = stockLevelQuery;
+    }
+    
+    public List<String> findProductsBelowThreshold(List<String> products, int threshold) {
+        List<String> result = new ArrayList<>();
+        
+        for(String productId : products) {
+            int currentStock = stockLevelQuery.getCurrentStockLevel(productId);
+            
+            if(currentStock < threshold) {
+                result.add(productId);
+            }
+        }
+        
+        return result;
+    }
+}
+
+// Main class
+public class Solution2 {
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        
+        // Read number of products
+        int n = Integer.parseInt(br.readLine().trim());
+        
+        // Read product IDs
+        List<String> productIds = Arrays.asList(br.readLine().trim().split(" "));
+        
+        // Read threshold
+        int threshold = Integer.parseInt(br.readLine().trim());
+        
+        // Read stock levels
+        Map<String, Integer> stockLevels = new HashMap<>();
+        for (int i = 0; i < n; i++) {
+            String[] productStock = br.readLine().trim().split(" ");
+            stockLevels.put(productStock[0], Integer.parseInt(productStock[1]));
+        }
+        
+        // Create StockLevelQuery and InventoryChecker
+        IStockLevelQuery stockLevelQuery = new StockLevelQuery(stockLevels);
+        InventoryChecker inventoryChecker = new InventoryChecker(stockLevelQuery);
+        
+        // Get products below threshold
+        List<String> belowThresholdProducts = 
+            inventoryChecker.findProductsBelowThreshold(productIds, threshold);
+        
+        // Print results
+        belowThresholdProducts.forEach(System.out::println);
+        
+        br.close();
+    }
+}

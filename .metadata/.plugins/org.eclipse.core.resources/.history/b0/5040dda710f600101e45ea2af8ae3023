@@ -1,0 +1,5 @@
+package com.music.track.model;
+
+public class Track {
+
+}

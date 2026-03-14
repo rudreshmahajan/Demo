@@ -1,0 +1,56 @@
+// TrackServiceImpl.java (Service Implementation)
+package com.music.track.service;
+
+import com.music.track.dto.TrackRequest;
+import com.music.track.model.Track;
+import com.music.track.repository.TrackRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.text.SimpleDateFormat;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+@Transactional
+public class TrackServiceImpl implements TrackService {
+    
+    @Autowired
+    private TrackRepository trackRepository;
+    
+    @Override
+    public Track createTrack(TrackRequest trackRequest) {
+        // Check if title already exists
+//        if (trackRepository.countByTitle(trackRequest.title()) > 0) {
+//            throw new IllegalArgumentException("Track with title '" + trackRequest.title() + "' already exists");
+//        }
+        
+        Track track = new Track();
+        track.setTitle(trackRequest.title());
+        track.setAlbumName(trackRequest.albumName());
+        track.setReleaseDate(trackRequest.releaseDate());
+        track.setPlayCount(trackRequest.playCount());
+        
+        return trackRepository.save(track);
+    }
+    
+    @Override
+    public Track getTrackByTitle(String title) {
+        return trackRepository.findByTitle(title)
+                .orElseThrow(() -> new IllegalArgumentException("Track with title '" + title + "' not found"));
+    }
+    
+    @Override
+    public List<Track> getAllTracks() {
+        return trackRepository.findAllByOrderByIdAsc();
+    }
+    
+    @Override
+    public void deleteTrack(long trackId) {
+        if (!trackRepository.existsById(trackId)) {
+            throw new IllegalArgumentException("Track with id " + trackId + " not found");
+        }
+        trackRepository.deleteById(trackId);
+    }
+}
